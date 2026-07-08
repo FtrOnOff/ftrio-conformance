@@ -1,0 +1,35 @@
+[
+  {
+    "id": "blue_green_current_slot_on",
+    "description": "a value matching FtrIO:BlueGreen:CurrentSlot resolves on",
+    "config": {
+      "FtrIO": { "BlueGreen": { "CurrentSlot": "blue", "KnownSlots": "blue,green" } },
+      "Toggles": { "Feature": "blue" }
+    },
+    "context": null,
+    "toggleKey": "Feature",
+    "expect": { "result": true }
+  },
+  {
+    "id": "blue_green_known_noncurrent_slot_off",
+    "description": "a known slot that is not the current slot resolves off",
+    "config": {
+      "FtrIO": { "BlueGreen": { "CurrentSlot": "blue", "KnownSlots": "blue,green" } },
+      "Toggles": { "Feature": "green" }
+    },
+    "context": null,
+    "toggleKey": "Feature",
+    "expect": { "result": false }
+  },
+  {
+    "id": "blue_green_current_slot_case_insensitive_on",
+    "description": "the slot value is matched against CurrentSlot case-insensitively",
+    "config": {
+      "FtrIO": { "BlueGreen": { "CurrentSlot": "blue", "KnownSlots": "blue,green" } },
+      "Toggles": { "Feature": "BLUE" }
+    },
+    "context": null,
+    "toggleKey": "Feature",
+    "expect": { "result": true }
+  }
+]

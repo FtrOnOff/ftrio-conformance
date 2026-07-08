@@ -1,0 +1,115 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/FtrOnOff/ftrio-conformance/schema/resolution-case.schema.json",
+  "title": "FtrIO resolution case",
+  "description": "One end-to-end resolution assertion: a config, an optional context, a toggle key, and the expected outcome (a boolean result or a named error). A fixture file in fixtures/resolution/ is an array of these.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "config", "toggleKey", "expect"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "Stable, unique identifier for this case within its file. Used by runners to name the assertion.",
+      "minLength": 1
+    },
+    "description": {
+      "type": "string",
+      "description": "Human-readable explanation of what this case pins and why."
+    },
+    "config": {
+      "description": "The canonical nested appsettings.json shape the port parses, or null to mean no config file exists at all (which must resolve to the offline default, on).",
+      "oneOf": [
+        { "type": "null" },
+        { "$ref": "#/$defs/config" }
+      ]
+    },
+    "context": {
+      "description": "The ambient user context, or null when there is no context accessor / no current user.",
+      "oneOf": [
+        { "type": "null" },
+        { "$ref": "#/$defs/context" }
+      ]
+    },
+    "toggleKey": {
+      "type": "string",
+      "description": "The toggle key to resolve.",
+      "minLength": 1
+    },
+    "expect": {
+      "$ref": "#/$defs/expect"
+    }
+  },
+  "$defs": {
+    "config": {
+      "type": "object",
+      "additionalProperties": true,
+      "description": "The appsettings.json wire contract. Sections are optional so a case can supply only what it needs.",
+      "properties": {
+        "FtrIO": {
+          "type": "object",
+          "description": "Engine settings; blue-green cases use FtrIO.BlueGreen.CurrentSlot and KnownSlots.",
+          "additionalProperties": true
+        },
+        "Toggles": {
+          "type": "object",
+          "description": "Toggle key to raw value. A value may be a JSON boolean, number, or string; each is coerced exactly as the port would coerce it from a real appsettings.json.",
+          "additionalProperties": {
+            "type": ["string", "boolean", "number"]
+          }
+        },
+        "TogglesOverrides": {
+          "type": "object",
+          "description": "Per-user overrides: toggle key to an object of userId to override value (JSON boolean, number, or string; true/false/1/0 accepted).",
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": {
+              "type": ["string", "boolean", "number"]
+            }
+          }
+        }
+      }
+    },
+    "context": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "A resolved user context: an optional user id and a flat map of string attributes.",
+      "properties": {
+        "userId": {
+          "type": ["string", "null"],
+          "description": "The current user id, or null for no user."
+        },
+        "attributes": {
+          "type": "object",
+          "description": "Named string attributes the attribute-rule strategy reads.",
+          "additionalProperties": { "type": "string" }
+        }
+      }
+    },
+    "expect": {
+      "type": "object",
+      "description": "Exactly one of a boolean result or a named canonical error. The properties are declared here (alongside additionalProperties:false) so both keys are permitted; the oneOf then enforces that exactly one is present, since JSON Schema additionalProperties does not see properties declared only inside subschemas.",
+      "additionalProperties": false,
+      "properties": {
+        "result": {
+          "type": "boolean",
+          "description": "The expected on/off resolution."
+        },
+        "error": {
+          "type": "string",
+          "description": "The canonical error name the port must map to its own error type.",
+          "enum": ["DoesNotExist", "ParsedOutOfRange", "AttributeMissing"]
+        }
+      },
+      "oneOf": [
+        {
+          "required": ["result"],
+          "not": { "required": ["error"] }
+        },
+        {
+          "required": ["error"],
+          "not": { "required": ["result"] }
+        }
+      ]
+    }
+  }
+}

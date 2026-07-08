@@ -1,0 +1,18 @@
+[
+  {
+    "id": "percentage_zero_always_off",
+    "description": "0% resolves off deterministically, with a user present. Intermediate percentages roll a random number and are not asserted.",
+    "config": { "Toggles": { "Feature": "0%" } },
+    "context": { "userId": "alice", "attributes": {} },
+    "toggleKey": "Feature",
+    "expect": { "result": false }
+  },
+  {
+    "id": "percentage_hundred_always_on",
+    "description": "100% resolves on deterministically, with a user present.",
+    "config": { "Toggles": { "Feature": "100%" } },
+    "context": { "userId": "alice", "attributes": {} },
+    "toggleKey": "Feature",
+    "expect": { "result": true }
+  }
+]

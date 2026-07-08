@@ -1,0 +1,50 @@
+[
+  {
+    "id": "ab_alice_unsalted",
+    "description": "unsalted input alice:TestingABTest",
+    "userId": "alice",
+    "toggleKey": "TestingABTest",
+    "salt": "",
+    "expect": { "bucket": 84 }
+  },
+  {
+    "id": "ab_bob_unsalted",
+    "description": "unsalted input bob:TestingABTest",
+    "userId": "bob",
+    "toggleKey": "TestingABTest",
+    "salt": "",
+    "expect": { "bucket": 68 }
+  },
+  {
+    "id": "ab_charlie_unsalted",
+    "description": "unsalted input charlie:TestingABTest",
+    "userId": "charlie",
+    "toggleKey": "TestingABTest",
+    "salt": "",
+    "expect": { "bucket": 89 }
+  },
+  {
+    "id": "ab_dave_unsalted",
+    "description": "unsalted input dave:TestingABTest",
+    "userId": "dave",
+    "toggleKey": "TestingABTest",
+    "salt": "",
+    "expect": { "bucket": 64 }
+  },
+  {
+    "id": "ab_alice_salted_round2",
+    "description": "salted input alice:TestingABTestSalted:round2",
+    "userId": "alice",
+    "toggleKey": "TestingABTestSalted",
+    "salt": "round2",
+    "expect": { "bucket": 2 }
+  },
+  {
+    "id": "ab_bob_salted_round2",
+    "description": "salted input bob:TestingABTestSalted:round2",
+    "userId": "bob",
+    "toggleKey": "TestingABTestSalted",
+    "salt": "round2",
+    "expect": { "bucket": 99 }
+  }
+]

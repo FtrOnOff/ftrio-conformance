@@ -1,0 +1,26 @@
+[
+  {
+    "id": "missing_key_does_not_exist",
+    "description": "a key absent from Toggles (with a config present) yields DoesNotExist",
+    "config": { "Toggles": {} },
+    "context": null,
+    "toggleKey": "NotThere",
+    "expect": { "error": "DoesNotExist" }
+  },
+  {
+    "id": "missing_key_among_others_does_not_exist",
+    "description": "a lookup for a key that is not in a populated Toggles section yields DoesNotExist",
+    "config": { "Toggles": { "SomethingElse": true } },
+    "context": null,
+    "toggleKey": "NotThere",
+    "expect": { "error": "DoesNotExist" }
+  },
+  {
+    "id": "unparseable_value_parsed_out_of_range",
+    "description": "a value that exists but no strategy can interpret (\"ASDF\") yields ParsedOutOfRange",
+    "config": { "Toggles": { "Weird": "ASDF" } },
+    "context": null,
+    "toggleKey": "Weird",
+    "expect": { "error": "ParsedOutOfRange" }
+  }
+]

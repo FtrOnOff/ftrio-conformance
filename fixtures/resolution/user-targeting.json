@@ -1,0 +1,34 @@
+[
+  {
+    "id": "user_targeting_matching_user_on",
+    "description": "users:alice,bob resolves on for a matching context user",
+    "config": { "Toggles": { "Feature": "users:alice,bob" } },
+    "context": { "userId": "alice", "attributes": {} },
+    "toggleKey": "Feature",
+    "expect": { "result": true }
+  },
+  {
+    "id": "user_targeting_nonmatching_user_off",
+    "description": "users:alice,bob resolves off for a user not in the list",
+    "config": { "Toggles": { "Feature": "users:alice,bob" } },
+    "context": { "userId": "carol", "attributes": {} },
+    "toggleKey": "Feature",
+    "expect": { "result": false }
+  },
+  {
+    "id": "user_targeting_case_insensitive_user_on",
+    "description": "the current user is matched against the list case-insensitively",
+    "config": { "Toggles": { "Feature": "users:alice,bob" } },
+    "context": { "userId": "ALICE", "attributes": {} },
+    "toggleKey": "Feature",
+    "expect": { "result": true }
+  },
+  {
+    "id": "user_targeting_no_user_off",
+    "description": "with no user context there is nobody to match, so it fails closed",
+    "config": { "Toggles": { "Feature": "users:alice,bob" } },
+    "context": null,
+    "toggleKey": "Feature",
+    "expect": { "result": false }
+  }
+]

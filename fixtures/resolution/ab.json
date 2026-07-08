@@ -1,0 +1,26 @@
+[
+  {
+    "id": "ab_alice_85_on",
+    "description": "TestingABTest set to ab:85 with user alice buckets to 84 (< 85), so on. Reuses the pinned bucket vector.",
+    "config": { "Toggles": { "TestingABTest": "ab:85" } },
+    "context": { "userId": "alice", "attributes": {} },
+    "toggleKey": "TestingABTest",
+    "expect": { "result": true }
+  },
+  {
+    "id": "ab_alice_80_off",
+    "description": "TestingABTest set to ab:80 with user alice buckets to 84 (not < 80), so off.",
+    "config": { "Toggles": { "TestingABTest": "ab:80" } },
+    "context": { "userId": "alice", "attributes": {} },
+    "toggleKey": "TestingABTest",
+    "expect": { "result": false }
+  },
+  {
+    "id": "ab_alice_salted_50_round2_on",
+    "description": "TestingABTestSalted set to ab:50:round2 with user alice buckets to 2 (< 50), so on. Reuses the pinned salted bucket vector.",
+    "config": { "Toggles": { "TestingABTestSalted": "ab:50:round2" } },
+    "context": { "userId": "alice", "attributes": {} },
+    "toggleKey": "TestingABTestSalted",
+    "expect": { "result": true }
+  }
+]

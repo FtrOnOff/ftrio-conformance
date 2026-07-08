@@ -1,0 +1,18 @@
+[
+  {
+    "id": "no_config_defaults_on",
+    "description": "a config of null means no config file exists at all, which resolves every key to on",
+    "config": null,
+    "context": null,
+    "toggleKey": "Anything",
+    "expect": { "result": true }
+  },
+  {
+    "id": "no_config_defaults_on_with_user",
+    "description": "the offline default is on regardless of context or key name",
+    "config": null,
+    "context": { "userId": "alice", "attributes": { "plan": "premium" } },
+    "toggleKey": "SomeOtherKey",
+    "expect": { "result": true }
+  }
+]

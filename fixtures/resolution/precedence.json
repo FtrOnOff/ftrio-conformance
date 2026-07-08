@@ -1,0 +1,29 @@
+[
+  {
+    "id": "precedence_override_beats_strategy",
+    "description": "an override wins over a strategy decision: user-targeting would resolve off for alice (only bob is listed), but the override forces on",
+    "config": {
+      "Toggles": { "Feature": "users:bob" },
+      "TogglesOverrides": { "Feature": { "alice": true } }
+    },
+    "context": { "userId": "alice", "attributes": {} },
+    "toggleKey": "Feature",
+    "expect": { "result": true }
+  },
+  {
+    "id": "precedence_boolean_fallback_true",
+    "description": "the boolean strategy is the final fallback, so a plain true still resolves when no richer strategy handles the value",
+    "config": { "Toggles": { "Feature": "true" } },
+    "context": { "userId": "alice", "attributes": {} },
+    "toggleKey": "Feature",
+    "expect": { "result": true }
+  },
+  {
+    "id": "precedence_boolean_fallback_false",
+    "description": "the boolean fallback also resolves a plain false to off",
+    "config": { "Toggles": { "Feature": "false" } },
+    "context": { "userId": "alice", "attributes": {} },
+    "toggleKey": "Feature",
+    "expect": { "result": false }
+  }
+]

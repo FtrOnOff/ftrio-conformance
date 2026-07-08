@@ -1,0 +1,18 @@
+[package]
+name = "ftrio-conformance-driver"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+# The cross-port matrix driver (Phase 6). It is language-agnostic: it knows nothing about any port's
+# internals, it only speaks the conformance-resolve stdin/stdout JSON protocol. Each port registers a
+# command in ports.json; the driver feeds every resolution fixture case to every port and reports
+# which ports pass which cases. It happens to be written in Rust so it compiles in this workspace,
+# but any language could implement the same subprocess-and-compare loop.
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[[bin]]
+name = "ftrio-conformance-driver"
+path = "src/main.rs"

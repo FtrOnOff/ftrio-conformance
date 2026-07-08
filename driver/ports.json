@@ -1,0 +1,14 @@
+{
+  "ports": [
+    {
+      "name": "rust",
+      "command": "ftrio",
+      "args": ["conformance-resolve"]
+    },
+    {
+      "name": "python",
+      "command": "python",
+      "args": ["-m", "ftrio.cli", "conformance-resolve"]
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+# Rust build output for the reference validators and the matrix driver.
+target/
+reference/rust/target/
+driver/target/
+
+# The reference validator pins ftrio at a released git tag; its lockfile is regenerated on first
+# build against that tag, so it is not committed (a stale, path-resolved lock would only mislead).
+reference/rust/Cargo.lock
+
+# Python bytecode / caches for the reference runner.
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Local editor / OS noise.
+.DS_Store

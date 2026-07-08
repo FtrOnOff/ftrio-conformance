@@ -1,0 +1,27 @@
+[package]
+name = "ftrio-conformance-reference"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+# The reference runner drives the fixtures through a real, shipped FtrIO port so the suite is proven
+# self-consistent against a known-good implementation (Phase 4). It doubles as the worked example
+# other ports copy when they adopt the suite.
+#
+# In the published repository this dependency is a released tag of the Rust port, pinned deliberately
+# per the versioning principle, for example:
+#
+#   ftrio = { git = "https://github.com/FtrOnOff/ftrio-rust", tag = "v0.1.2" }
+#
+# For local development it may be overridden with a path dependency pointing at a checkout of the
+# port. The path below is set for the environment this suite was authored in; change it to your own
+# checkout (or replace it with the git dependency above).
+[dependencies]
+ftrio = { git = "https://github.com/FtrOnOff/ftrio-rust", tag = "v0.1.2" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+jsonschema = "0.17"
+
+[[bin]]
+name = "ftrio-conformance-reference"
+path = "src/main.rs"

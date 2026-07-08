@@ -1,0 +1,74 @@
+[
+  {
+    "id": "boolean_true_string_on",
+    "description": "the string \"true\" resolves on via the boolean fallback strategy",
+    "config": { "Toggles": { "Feature": "true" } },
+    "context": null,
+    "toggleKey": "Feature",
+    "expect": { "result": true }
+  },
+  {
+    "id": "boolean_false_string_off",
+    "description": "the string \"false\" resolves off",
+    "config": { "Toggles": { "Feature": "false" } },
+    "context": null,
+    "toggleKey": "Feature",
+    "expect": { "result": false }
+  },
+  {
+    "id": "boolean_one_number_on",
+    "description": "the JSON number 1 coerces to \"1\" and resolves on",
+    "config": { "Toggles": { "Feature": 1 } },
+    "context": null,
+    "toggleKey": "Feature",
+    "expect": { "result": true }
+  },
+  {
+    "id": "boolean_zero_number_off",
+    "description": "the JSON number 0 coerces to \"0\" and resolves off",
+    "config": { "Toggles": { "Feature": 0 } },
+    "context": null,
+    "toggleKey": "Feature",
+    "expect": { "result": false }
+  },
+  {
+    "id": "boolean_true_json_on",
+    "description": "a JSON boolean true coerces to \"true\" and resolves on",
+    "config": { "Toggles": { "Feature": true } },
+    "context": null,
+    "toggleKey": "Feature",
+    "expect": { "result": true }
+  },
+  {
+    "id": "boolean_false_json_off",
+    "description": "a JSON boolean false coerces to \"false\" and resolves off",
+    "config": { "Toggles": { "Feature": false } },
+    "context": null,
+    "toggleKey": "Feature",
+    "expect": { "result": false }
+  },
+  {
+    "id": "boolean_uppercase_true_on",
+    "description": "the value is matched case-insensitively: \"TRUE\" resolves on",
+    "config": { "Toggles": { "Feature": "TRUE" } },
+    "context": null,
+    "toggleKey": "Feature",
+    "expect": { "result": true }
+  },
+  {
+    "id": "boolean_mixedcase_false_off",
+    "description": "the value is matched case-insensitively: \"False\" resolves off",
+    "config": { "Toggles": { "Feature": "False" } },
+    "context": null,
+    "toggleKey": "Feature",
+    "expect": { "result": false }
+  },
+  {
+    "id": "boolean_key_case_insensitive_match",
+    "description": "the lookup key's casing differs from the config key's casing; the key is matched case-insensitively so newcheckout resolves NewCheckout. This is the declared cross-language contract (see CHANGELOG / O-1); the .NET port satisfies it via IConfiguration, and the Python and Rust ports must adopt case-insensitive key lookup to conform.",
+    "config": { "Toggles": { "NewCheckout": true } },
+    "context": null,
+    "toggleKey": "newcheckout",
+    "expect": { "result": true }
+  }
+]

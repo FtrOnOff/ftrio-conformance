@@ -1,0 +1,122 @@
+[
+  {
+    "id": "attribute_equals_match_on",
+    "description": "equals: attribute value equals expected",
+    "config": { "Toggles": { "Feature": "attribute:plan equals premium" } },
+    "context": { "userId": "alice", "attributes": { "plan": "premium" } },
+    "toggleKey": "Feature",
+    "expect": { "result": true }
+  },
+  {
+    "id": "attribute_equals_nonmatch_off",
+    "description": "equals: attribute value differs from expected",
+    "config": { "Toggles": { "Feature": "attribute:plan equals basic" } },
+    "context": { "userId": "alice", "attributes": { "plan": "premium" } },
+    "toggleKey": "Feature",
+    "expect": { "result": false }
+  },
+  {
+    "id": "attribute_notequals_match_on",
+    "description": "notEquals: attribute value differs from expected, so the rule holds",
+    "config": { "Toggles": { "Feature": "attribute:plan notEquals basic" } },
+    "context": { "userId": "alice", "attributes": { "plan": "premium" } },
+    "toggleKey": "Feature",
+    "expect": { "result": true }
+  },
+  {
+    "id": "attribute_notequals_nonmatch_off",
+    "description": "notEquals: attribute value equals expected, so the rule does not hold",
+    "config": { "Toggles": { "Feature": "attribute:plan notEquals premium" } },
+    "context": { "userId": "alice", "attributes": { "plan": "premium" } },
+    "toggleKey": "Feature",
+    "expect": { "result": false }
+  },
+  {
+    "id": "attribute_startswith_match_on",
+    "description": "startsWith: attribute value begins with expected",
+    "config": { "Toggles": { "Feature": "attribute:plan startsWith prem" } },
+    "context": { "userId": "alice", "attributes": { "plan": "premium" } },
+    "toggleKey": "Feature",
+    "expect": { "result": true }
+  },
+  {
+    "id": "attribute_startswith_nonmatch_off",
+    "description": "startsWith: attribute value does not begin with expected",
+    "config": { "Toggles": { "Feature": "attribute:plan startsWith basic" } },
+    "context": { "userId": "alice", "attributes": { "plan": "premium" } },
+    "toggleKey": "Feature",
+    "expect": { "result": false }
+  },
+  {
+    "id": "attribute_endswith_match_on",
+    "description": "endsWith: attribute value ends with expected",
+    "config": { "Toggles": { "Feature": "attribute:plan endsWith ium" } },
+    "context": { "userId": "alice", "attributes": { "plan": "premium" } },
+    "toggleKey": "Feature",
+    "expect": { "result": true }
+  },
+  {
+    "id": "attribute_endswith_nonmatch_off",
+    "description": "endsWith: attribute value does not end with expected",
+    "config": { "Toggles": { "Feature": "attribute:plan endsWith basic" } },
+    "context": { "userId": "alice", "attributes": { "plan": "premium" } },
+    "toggleKey": "Feature",
+    "expect": { "result": false }
+  },
+  {
+    "id": "attribute_contains_match_on",
+    "description": "contains: attribute value contains expected",
+    "config": { "Toggles": { "Feature": "attribute:plan contains emi" } },
+    "context": { "userId": "alice", "attributes": { "plan": "premium" } },
+    "toggleKey": "Feature",
+    "expect": { "result": true }
+  },
+  {
+    "id": "attribute_contains_nonmatch_off",
+    "description": "contains: attribute value does not contain expected",
+    "config": { "Toggles": { "Feature": "attribute:plan contains xyz" } },
+    "context": { "userId": "alice", "attributes": { "plan": "premium" } },
+    "toggleKey": "Feature",
+    "expect": { "result": false }
+  },
+  {
+    "id": "attribute_in_match_on",
+    "description": "in: attribute value is one of the comma-separated list",
+    "config": { "Toggles": { "Feature": "attribute:plan in premium,enterprise" } },
+    "context": { "userId": "alice", "attributes": { "plan": "premium" } },
+    "toggleKey": "Feature",
+    "expect": { "result": true }
+  },
+  {
+    "id": "attribute_in_nonmatch_off",
+    "description": "in: attribute value is not in the comma-separated list",
+    "config": { "Toggles": { "Feature": "attribute:plan in basic,free" } },
+    "context": { "userId": "alice", "attributes": { "plan": "premium" } },
+    "toggleKey": "Feature",
+    "expect": { "result": false }
+  },
+  {
+    "id": "attribute_notin_match_on",
+    "description": "notIn: attribute value is not in the list, so the rule holds",
+    "config": { "Toggles": { "Feature": "attribute:plan notIn basic,free" } },
+    "context": { "userId": "alice", "attributes": { "plan": "premium" } },
+    "toggleKey": "Feature",
+    "expect": { "result": true }
+  },
+  {
+    "id": "attribute_notin_nonmatch_off",
+    "description": "notIn: attribute value is in the list, so the rule does not hold",
+    "config": { "Toggles": { "Feature": "attribute:plan notIn premium,enterprise" } },
+    "context": { "userId": "alice", "attributes": { "plan": "premium" } },
+    "toggleKey": "Feature",
+    "expect": { "result": false }
+  },
+  {
+    "id": "attribute_equals_value_case_insensitive_on",
+    "description": "the comparison is case-insensitive on the values: PREMIUM equals premium",
+    "config": { "Toggles": { "Feature": "attribute:plan equals premium" } },
+    "context": { "userId": "alice", "attributes": { "plan": "PREMIUM" } },
+    "toggleKey": "Feature",
+    "expect": { "result": true }
+  }
+]

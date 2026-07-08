@@ -1,0 +1,79 @@
+[
+  {
+    "id": "override_true_beats_false_value",
+    "description": "a per-user override wins over the toggle's own value, unconditionally, for the matching user",
+    "config": {
+      "Toggles": { "NewCheckout": false },
+      "TogglesOverrides": { "NewCheckout": { "alice": true } }
+    },
+    "context": { "userId": "alice", "attributes": {} },
+    "toggleKey": "NewCheckout",
+    "expect": { "result": true }
+  },
+  {
+    "id": "override_false_beats_true_value",
+    "description": "an override of false wins over a toggle set on, for the matching user",
+    "config": {
+      "Toggles": { "NewCheckout": true },
+      "TogglesOverrides": { "NewCheckout": { "alice": false } }
+    },
+    "context": { "userId": "alice", "attributes": {} },
+    "toggleKey": "NewCheckout",
+    "expect": { "result": false }
+  },
+  {
+    "id": "override_ignored_when_no_user",
+    "description": "with no user context the override is ignored and the toggle's own value applies",
+    "config": {
+      "Toggles": { "NewCheckout": false },
+      "TogglesOverrides": { "NewCheckout": { "alice": true } }
+    },
+    "context": null,
+    "toggleKey": "NewCheckout",
+    "expect": { "result": false }
+  },
+  {
+    "id": "override_ignored_for_nonmatching_user",
+    "description": "the override applies only to the named user; other users get the toggle's own value",
+    "config": {
+      "Toggles": { "NewCheckout": false },
+      "TogglesOverrides": { "NewCheckout": { "alice": true } }
+    },
+    "context": { "userId": "bob", "attributes": {} },
+    "toggleKey": "NewCheckout",
+    "expect": { "result": false }
+  },
+  {
+    "id": "override_accepts_number_one_as_true",
+    "description": "override values accept the JSON number 1 as true",
+    "config": {
+      "Toggles": { "NewCheckout": false },
+      "TogglesOverrides": { "NewCheckout": { "alice": 1 } }
+    },
+    "context": { "userId": "alice", "attributes": {} },
+    "toggleKey": "NewCheckout",
+    "expect": { "result": true }
+  },
+  {
+    "id": "override_accepts_number_zero_as_false",
+    "description": "override values accept the JSON number 0 as false",
+    "config": {
+      "Toggles": { "NewCheckout": true },
+      "TogglesOverrides": { "NewCheckout": { "alice": 0 } }
+    },
+    "context": { "userId": "alice", "attributes": {} },
+    "toggleKey": "NewCheckout",
+    "expect": { "result": false }
+  },
+  {
+    "id": "override_accepts_string_true",
+    "description": "override values accept the string \"true\" (case-insensitive) as true",
+    "config": {
+      "Toggles": { "NewCheckout": false },
+      "TogglesOverrides": { "NewCheckout": { "alice": "true" } }
+    },
+    "context": { "userId": "alice", "attributes": {} },
+    "toggleKey": "NewCheckout",
+    "expect": { "result": true }
+  }
+]

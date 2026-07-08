@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/FtrOnOff/ftrio-conformance/schema/bucket-case.schema.json",
+  "title": "FtrIO A/B bucket case",
+  "description": "One assertion of the deterministic SHA-256 A/B bucketing function: given a user id, toggle key, and salt, the expected integer bucket in 0..99. fixtures/bucket/ab-vectors.json is an array of these. This is where cross-language determinism is most fragile.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "userId", "toggleKey", "salt", "expect"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "Stable, unique identifier for this vector.",
+      "minLength": 1
+    },
+    "description": {
+      "type": "string",
+      "description": "Human-readable note about this vector."
+    },
+    "userId": {
+      "type": "string",
+      "description": "The user id hashed into the bucket input.",
+      "minLength": 1
+    },
+    "toggleKey": {
+      "type": "string",
+      "description": "The toggle key hashed into the bucket input.",
+      "minLength": 1
+    },
+    "salt": {
+      "type": "string",
+      "description": "The bucketing salt. An empty string means the unsalted input userId:toggleKey; otherwise the input is userId:toggleKey:salt."
+    },
+    "expect": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["bucket"],
+      "properties": {
+        "bucket": {
+          "type": "integer",
+          "description": "The expected bucket: absolute value of the first four SHA-256 digest bytes read as a little-endian signed 32-bit integer, modulo 100.",
+          "minimum": 0,
+          "maximum": 99
+        }
+      }
+    }
+  }
+}
